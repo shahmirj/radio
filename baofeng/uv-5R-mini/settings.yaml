@@ -48,7 +48,7 @@
   # Allowed values:
   # - "Off"
   # - "On"
-  "settings.dualstandby": "Off"
+  "settings.dualstandby": "On"
 
   # Power On Display Type
   # Chooses the startup display, such as a logo or the battery voltage.
