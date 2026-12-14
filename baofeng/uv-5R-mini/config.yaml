@@ -1,0 +1,40 @@
+# The manifest joins the channel files and global-settings snapshot.
+#
+# - Paths are relative to this file and must stay within this directory.
+# - Defaults apply to each channel unless that channel overrides them.
+
+version: 1
+
+settings: settings.yaml
+
+channel_files:
+  - channels/common.yaml
+  - channels/repeaters.yaml
+  - channels/pmr446.yaml
+
+# Default channel values:
+#
+# - Frequencies and offsets are quoted decimal MHz strings.
+# - duplex: "" = simplex; "+" or "-" = offset; "split" = absolute TX
+#   frequency in offset_mhz; "off" = receive-only.
+# - tone_mode: "" = none; Tone = transmit CTCSS; TSQL = CTCSS squelch;
+#   DTCS = DCS; Cross = transmit/receive schemes in cross_mode.
+# - DCS codes are quoted three-digit strings; polarity is TX then RX (N or R).
+# - skip: true excludes the channel from scanning; power_w selects Low or High.
+
+defaults:
+  duplex: ""
+  offset_mhz: "0.000000"
+
+  tone_mode: ""
+  tx_tone_hz: 88.5
+  rx_tone_hz: 88.5
+
+  dtcs_code: "023"
+  dtcs_polarity: NN
+  rx_dtcs_code: "023"
+  cross_mode: "Tone->Tone"
+
+  mode: NFM
+  skip: false
+  power_w: 1.0

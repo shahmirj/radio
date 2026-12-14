@@ -1,0 +1,38 @@
+# Common UK amateur simplex channels and nets.
+#
+# - location is the radio memory number.
+# - frequency_mhz is the receive frequency, in MHz.
+# - Names are at most 12 characters.
+# - Schedules are local time and can change; confirm with the relevant club.
+
+channels:
+
+  - location: 1
+    name: CALL 2M
+    frequency_mhz: "145.500000"
+    comment: UK 2m calling channel
+
+  - location: 2
+    name: SIMP 145.525
+    frequency_mhz: "145.525000"
+    comment: 2m simplex
+
+  - location: 3
+    name: NET-CDARC-2M
+    frequency_mhz: "145.550000"
+    comment: Cambridge club net
+
+  - location: 10
+    name: NET-BRA-2M
+    frequency_mhz: "145.375000"
+    comment: Braintree net listed 17 Dec 2026 at 20:00
+
+  - location: 11
+    name: NET-FDARS-2M
+    frequency_mhz: "145.400000"
+    comment: Felixstowe Sunday net at 10:00
+
+  - location: 40
+    name: CALL 70CM
+    frequency_mhz: "433.500000"
+    comment: UK 70cm calling channel

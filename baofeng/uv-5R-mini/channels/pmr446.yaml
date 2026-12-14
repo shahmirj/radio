@@ -1,0 +1,103 @@
+# PMR446 channels:
+#
+# - The previous plan's transmit-enabled high power and scan-skip settings remain.
+# - This radio generally does not meet UK licence-exempt PMR446 equipment rules.
+# - Use duplex: "off" for receive-only.
+
+channels:
+
+  - location: 901
+    name: PMR446-CH01
+    frequency_mhz: "446.006250"
+    power_w: 4.0
+    skip: true
+
+  - location: 902
+    name: PMR446-CH02
+    frequency_mhz: "446.018750"
+    power_w: 4.0
+    skip: true
+
+  - location: 903
+    name: PMR446-CH03
+    frequency_mhz: "446.031250"
+    power_w: 4.0
+    skip: true
+
+  - location: 904
+    name: PMR446-CH04
+    frequency_mhz: "446.043750"
+    power_w: 4.0
+    skip: true
+
+  - location: 905
+    name: PMR446-CH05
+    frequency_mhz: "446.056250"
+    power_w: 4.0
+    skip: true
+
+  - location: 906
+    name: PMR446-CH06
+    frequency_mhz: "446.068750"
+    power_w: 4.0
+    skip: true
+
+  - location: 907
+    name: PMR446-CH07
+    frequency_mhz: "446.081250"
+    power_w: 4.0
+    skip: true
+
+  - location: 908
+    name: PMR446-CH08
+    frequency_mhz: "446.093750"
+    power_w: 4.0
+    skip: true
+
+  - location: 909
+    name: PMR446-CH09
+    frequency_mhz: "446.106250"
+    power_w: 4.0
+    skip: true
+
+  - location: 910
+    name: PMR446-CH10
+    frequency_mhz: "446.118750"
+    power_w: 4.0
+    skip: true
+
+  - location: 911
+    name: PMR446-CH11
+    frequency_mhz: "446.131250"
+    power_w: 4.0
+    skip: true
+
+  - location: 912
+    name: PMR446-CH12
+    frequency_mhz: "446.143750"
+    power_w: 4.0
+    skip: true
+
+  - location: 913
+    name: PMR446-CH13
+    frequency_mhz: "446.156250"
+    power_w: 4.0
+    skip: true
+
+  - location: 914
+    name: PMR446-CH14
+    frequency_mhz: "446.168750"
+    power_w: 4.0
+    skip: true
+
+  - location: 915
+    name: PMR446-CH15
+    frequency_mhz: "446.181250"
+    power_w: 4.0
+    skip: true
+
+  - location: 916
+    name: PMR446-CH16
+    frequency_mhz: "446.193750"
+    power_w: 4.0
+    skip: true

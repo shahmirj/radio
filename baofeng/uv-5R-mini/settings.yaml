@@ -1,0 +1,860 @@
+# Settings exported from a UV-5R Mini image.
+#
+# - Edit values, not keys; allowed values come from the CHIRP driver.
+# - Keep quoted strings quoted; booleans are true or false.
+# - This file may contain radio IDs or signalling codes; review before sharing.
+
+# Basic Settings
+"basic":
+
+  # Squelch
+  # Sets how strong a received signal must be before the speaker unmutes. 0 leaves the
+  # squelch open so you hear noise all the time, higher values reject more weak signals
+  # and noise. Raise this value if the speaker keeps unmuting on interference, lower it if
+  # distant stations are being cut off. Off is level 0.
+  # Allowed values:
+  # - "Off"
+  # - "1"
+  # - "2"
+  # - "3"
+  # - "4"
+  # - "5"
+  "settings.squelch": "3"
+
+  # Timeout Timer
+  # Limits how long a single transmission may last. When the time runs out the radio stops
+  # transmitting until PTT is released, which prevents overheating and stops a stuck PTT
+  # from blocking the channel for everyone else. Off places no limit on the length of a
+  # transmission.
+  # Allowed values:
+  # - "Off"
+  # - "15 sec"
+  # - "30 sec"
+  # - "45 sec"
+  # - "60 sec"
+  # - "75 sec"
+  # - "90 sec"
+  # - "105 sec"
+  # - "120 sec"
+  # - "135 sec"
+  # - "150 sec"
+  # - "165 sec"
+  # - "180 sec"
+  "settings.tot": "120 sec"
+
+  # Dual Watch
+  # Periodically checks both the A and B displayed frequencies. When either receives a
+  # signal, the radio stays on it until that signal disappears.
+  # Allowed values:
+  # - "Off"
+  # - "On"
+  "settings.dualstandby": "Off"
+
+  # Power On Display Type
+  # Chooses the startup display, such as a logo or the battery voltage.
+  # Allowed values:
+  # - "LOGO"
+  # - "BATT voltage"
+  "settings.powerondistype": "BATT voltage"
+
+  # Voice Prompt
+  # Selects the language of the menus and the spoken voice prompts.
+  # Allowed values:
+  # - "English"
+  # - "Chinese"
+  "settings.voice": "English"
+
+  # Enable Voice
+  # Announces the channel number and other operations out loud as you use the radio. It
+  # can be intrusive in quiet surroundings.
+  # Allowed values: true or false
+  "settings.voicesw": false
+
+  # Backlight Timer
+  # Sets how many seconds the display backlight remains on after a key press or radio
+  # activity. Always On keeps it lit all the time.
+  # Allowed values:
+  # - "Always On"
+  # - "5 sec"
+  # - "10 sec"
+  # - "15 sec"
+  # - "20 sec"
+  "settings.backlight": "5 sec"
+
+  # Key Auto Lock
+  # Automatically locks the keypad to prevent accidental changes. When it is off, the
+  # keypad can still be locked by hand.
+  # Allowed values: true or false
+  "settings.autolock": false
+
+  # Beep
+  # Sounds a short confirmation tone as you operate the radio. Turn it off when the radio
+  # has to be used discreetly.
+  # Allowed values:
+  # - "Off"
+  # - "On"
+  "settings.beep": "Off"
+
+  # Roger
+  # Sends a short tone at the end of each transmission so other stations can hear that you
+  # released PTT.
+  # Allowed values: true or false
+  "settings.roger": false
+
+  # Channel A display type
+  # In channel mode, chooses whether display line A shows the memory channel number, its
+  # programmed name, or its frequency.
+  # Allowed values:
+  # - "Name"
+  # - "Frequency"
+  # - "Channel Number"
+  "settings.chadistype": "Name"
+
+  # Channel B display type
+  # In channel mode, chooses whether display line B shows the memory channel number, its
+  # programmed name, or its frequency.
+  # Allowed values:
+  # - "Name"
+  # - "Frequency"
+  # - "Channel Number"
+  "settings.chbdistype": "Name"
+
+  # Save Mode
+  # Cuts standby power consumption by switching the receiver off and on in a repeating
+  # cycle once no signal has been received for a few seconds. It considerably extends
+  # battery life, at the cost of occasionally clipping the first moment of an incoming
+  # transmission.
+  # Allowed values:
+  # - "Off"
+  # - "On"
+  "settings.savemode": "On"
+
+  # Timeout Timer Alarm
+  # Warns you the selected number of seconds before the time-out timer ends a
+  # transmission. Off turns the warning off.
+  # Allowed values:
+  # - "Off"
+  # - "1 sec"
+  # - "2 sec"
+  # - "3 sec"
+  # - "4 sec"
+  # - "5 sec"
+  # - "6 sec"
+  # - "7 sec"
+  # - "8 sec"
+  # - "9 sec"
+  # - "10 sec"
+  "settings.totalarm": "Off"
+
+  # Pilot Tone
+  # Selects the tone-burst frequency sent for repeater access.
+  # Allowed values:
+  # - "1000 Hz"
+  # - "1450 Hz"
+  # - "1750 Hz"
+  # - "2100 Hz"
+  "settings.tone": "1750 Hz"
+
+  # Side Tone
+  # Chooses which transmitted DTMF tones are also heard through the radio speaker. Off
+  # mutes all; KB Side Tone sounds manually keyed tones; ANI Side Tone sounds automatic
+  # ANI/PTT-ID tones; KB + ANI Side Tone sounds both.
+  # Allowed values:
+  # - "Off"
+  # - "KB Side Tone"
+  # - "ANI Side Tone"
+  # - "KB + ANI Side Tone"
+  "settings.sidetone": "Off"
+
+  # Tail Clear
+  # Transmits a special end-of-transmission signal intended to reduce the squelch burst
+  # heard by another compatible handheld.
+  # Allowed values: true or false
+  "settings.tailclear": true
+
+  # Scan Mode
+  # Controls what scanning does after finding a signal. Time resumes after a preset time,
+  # Carrier resumes after the signal disappears, and Search stops scanning on the detected
+  # frequency or channel.
+  # Allowed values:
+  # - "Time"
+  # - "Carrier"
+  # - "Search"
+  "settings.scanmode": "Carrier"
+
+  # Alarm Mode
+  # Chooses what the emergency alarm does. Local sounds the alarm on this radio only, Send
+  # Tone transmits a repeating alarm tone, and Send Code transmits the digits 119 followed
+  # by the ANI code.
+  # Allowed values:
+  # - "Local"
+  # - "Send Tone"
+  # - "Send Code"
+  "settings.alarmmode": "Local"
+
+  # Sound Alarm
+  # Enables or disables the alarm sound. Off keeps the alarm silent on this radio's own
+  # speaker.
+  # Allowed values: true or false
+  "settings.alarmtone": true
+
+  # Key Lock
+  # Sets the current keypad-lock state. Hold the * key on the radio to lock or unlock the
+  # keypad.
+  # Allowed values: true or false
+  "settings.keylock": false
+
+  # Menu Quit Timer
+  # Sets how long the menu stays open without a key press before the radio leaves it.
+  # Allowed values:
+  # - "5 sec"
+  # - "10 sec"
+  # - "15 sec"
+  # - "20 sec"
+  # - "25 sec"
+  # - "30 sec"
+  # - "35 sec"
+  # - "40 sec"
+  # - "45 sec"
+  # - "50 sec"
+  # - "60 sec"
+  "settings.menuquittime": "10 sec"
+
+  # Send ID Delay
+  # Delays transmission of the automatic ANI/PTT-ID code after PTT is pressed, allowing
+  # the receiving path time to open before the code is sent.
+  # Allowed values:
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  # - "600 ms"
+  # - "700 ms"
+  # - "800 ms"
+  # - "900 ms"
+  # - "1000 ms"
+  # - "1100 ms"
+  # - "1200 ms"
+  # - "1300 ms"
+  # - "1400 ms"
+  # - "1500 ms"
+  # - "1600 ms"
+  # - "1700 ms"
+  # - "1800 ms"
+  # - "1900 ms"
+  # - "2000 ms"
+  # - "2100 ms"
+  # - "2200 ms"
+  # - "2300 ms"
+  # - "2400 ms"
+  # - "2500 ms"
+  # - "2600 ms"
+  # - "2700 ms"
+  # - "2800 ms"
+  # - "2900 ms"
+  # - "3000 ms"
+  "settings.pttdly": "600 ms"
+
+  # QT Save Mode
+  # Chooses where a CTCSS or DCS code found by scanning in Frequency (VFO) mode is saved:
+  # Both saves it as the receive and transmit code, RX only as the receive code, and TX
+  # only as the transmit code.
+  # Allowed values:
+  # - "Both"
+  # - "RX"
+  # - "TX"
+  "settings.ctsdcsscantype": "Both"
+
+  # Skey1 Short
+  # Chooses what a short press of side key 1 does.
+  # Allowed values:
+  # - "FM Radio"
+  # - "Scan"
+  # - "Search"
+  # - "VOX"
+  # - "Flashlight"
+  # - "SOS"
+  "settings.key1short": "FM Radio"
+
+  # Channel A work mode
+  # Selects Frequency (VFO) mode for direct tuning or Channel (MR) mode for programmed
+  # memories on display A.
+  # Allowed values:
+  # - "Frequency"
+  # - "Channel"
+  "settings.chaworkmode": "Frequency"
+
+  # Channel B work mode
+  # Selects Frequency (VFO) mode for direct tuning or Channel (MR) mode for programmed
+  # memories on display B.
+  # Allowed values:
+  # - "Frequency"
+  # - "Channel"
+  "settings.chbworkmode": "Channel"
+
+  # Rpt Tail Clear
+  # Selects the squelch-tail elimination setting used for communication through a
+  # compatible repeater. Use 0 ms when the repeater does not support this feature.
+  # Allowed values:
+  # - "0 ms"
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  # - "600 ms"
+  # - "700 ms"
+  # - "800 ms"
+  # - "900 ms"
+  # - "1000 ms"
+  "settings.rpttailclear": "500 ms"
+
+  # Rpt Tail Delay
+  # Sets the delay before repeater squelch-tail elimination is applied. Match this timing
+  # to the repeater; use 0 ms when the feature is not required.
+  # Allowed values:
+  # - "0 ms"
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  # - "600 ms"
+  # - "700 ms"
+  # - "800 ms"
+  # - "900 ms"
+  # - "1000 ms"
+  "settings.rpttaildet": "500 ms"
+
+  # Enable Menu Rst
+  # Controls whether the radio's front-panel RESET menu is available. This does not reset
+  # the radio by itself.
+  # Allowed values: true or false
+  "settings.rstmenu": true
+
+  # Vox Switch
+  # Voice operated transmit. The radio starts transmitting when you speak towards the
+  # microphone, so hands-free conversation is possible without pressing PTT.
+  # Allowed values: true or false
+  "settings.voxsw": false
+
+  # Vox Level
+  # Sets the VOX sensitivity. Too sensitive a setting keys the transmitter on the noise
+  # around the radio, too insensitive a setting fails to pick up your voice.
+  # Allowed values:
+  # - "1"
+  # - "2"
+  # - "3"
+  # - "4"
+  # - "5"
+  # - "6"
+  # - "7"
+  # - "8"
+  # - "9"
+  "settings.vox": "5"
+
+  # Vox Delay Time
+  # How long the transmitter stays keyed after you stop speaking. A longer delay avoids
+  # dropping the transmission during natural pauses in speech.
+  # Allowed values:
+  # - "500 ms"
+  # - "600 ms"
+  # - "700 ms"
+  # - "800 ms"
+  # - "900 ms"
+  # - "1000 ms"
+  # - "1100 ms"
+  # - "1200 ms"
+  # - "1300 ms"
+  # - "1400 ms"
+  # - "1500 ms"
+  # - "1600 ms"
+  # - "1700 ms"
+  # - "1800 ms"
+  # - "1900 ms"
+  # - "2000 ms"
+  "settings.voxdlytime": "1100 ms"
+
+  # Bluetooth
+  # Turns on Bluetooth so that the radio can be programmed wirelessly from a phone app.
+  # Allowed values: true or false
+  "settings.bluetooth": false
+
+  # Disable FM radio
+  # Blocks use of the broadcast FM radio receiver. When it is off, the FM radio can be
+  # used as normal.
+  # Allowed values: true or false
+  "settings.fmenable": false
+
+# Work Mode Settings
+"workmode":
+
+  # VFO A
+  "vfoA":
+
+    # Frequency
+    # Sets the receive frequency shown on display line A in Frequency (VFO) mode.
+    # Text length: 0-10
+    "vfo.a.freq": "145.500000"
+
+    # Shift
+    # Sets VFO A's repeater shift direction. + transmits above the receive frequency, -
+    # transmits below it, and Off uses the same frequency for transmit and receive.
+    # Allowed values:
+    # - "Off"
+    # - "+"
+    # - "-"
+    "vfo.a.sftd": "Off"
+
+    # Offset (0.0-999.999)
+    # Sets the difference in MHz between VFO A's receive and transmit frequencies. The
+    # Shift setting determines whether this offset is added or subtracted.
+    # Text length: 0-10
+    "vfo.a.offset": "0.000000  "
+
+    # Power
+    # Selects VFO A's transmitter power. Use the lowest power that provides reliable
+    # communication.
+    # Allowed values:
+    # - "High"
+    # - "Low"
+    "vfo.a.lowpower": "High"
+
+    # Bandwidth
+    # Selects wide or narrow FM for VFO A. Use Narrow where required by the channel plan
+    # to reduce interference to adjacent channels.
+    # Allowed values:
+    # - "Wide"
+    # - "Narrow"
+    "vfo.a.wide": "Narrow"
+
+    # Signal Code
+    # Selects which of the 20 programmed DTMF PTT-ID codes VFO A uses. Edit the code
+    # itself under DTMF Encode Settings.
+    # Allowed values:
+    # - "1"
+    # - "2"
+    # - "3"
+    # - "4"
+    # - "5"
+    # - "6"
+    # - "7"
+    # - "8"
+    # - "9"
+    # - "10"
+    # - "11"
+    # - "12"
+    # - "13"
+    # - "14"
+    # - "15"
+    # - "16"
+    # - "17"
+    # - "18"
+    # - "19"
+    # - "20"
+    "vfo.a.scode": "1"
+
+    # Tuning Step
+    # Sets how far VFO A moves for each tuning step and while scanning in Frequency mode.
+    # Choose the spacing used by the frequencies you intend to tune.
+    # Allowed values:
+    # - "2.5"
+    # - "5.0"
+    # - "6.25"
+    # - "10.0"
+    # - "12.5"
+    # - "20.0"
+    # - "25.0"
+    # - "50.0"
+    "vfo.a.step": "6.25"
+
+  # VFO B
+  "vfoB":
+
+    # Frequency
+    # Sets the receive frequency shown on display line B in Frequency (VFO) mode.
+    # Text length: 0-10
+    "vfo.b.freq": "430.900000"
+
+    # Shift
+    # Sets VFO B's repeater shift direction. + transmits above the receive frequency, -
+    # transmits below it, and Off uses the same frequency for transmit and receive.
+    # Allowed values:
+    # - "Off"
+    # - "+"
+    # - "-"
+    "vfo.b.sftd": "Off"
+
+    # Offset (0.0-999.999)
+    # Sets the difference in MHz between VFO B's receive and transmit frequencies. The
+    # Shift setting determines whether this offset is added or subtracted.
+    # Text length: 0-10
+    "vfo.b.offset": "0.000000  "
+
+    # Power
+    # Selects VFO B's transmitter power. Use the lowest power that provides reliable
+    # communication.
+    # Allowed values:
+    # - "High"
+    # - "Low"
+    "vfo.b.lowpower": "High"
+
+    # Bandwidth
+    # Selects wide or narrow FM for VFO B. Use Narrow where required by the channel plan
+    # to reduce interference to adjacent channels.
+    # Allowed values:
+    # - "Wide"
+    # - "Narrow"
+    "vfo.b.wide": "Wide"
+
+    # Signal Code
+    # Selects which of the 20 programmed DTMF PTT-ID codes VFO B uses. Edit the code
+    # itself under DTMF Encode Settings.
+    # Allowed values:
+    # - "1"
+    # - "2"
+    # - "3"
+    # - "4"
+    # - "5"
+    # - "6"
+    # - "7"
+    # - "8"
+    # - "9"
+    # - "10"
+    # - "11"
+    # - "12"
+    # - "13"
+    # - "14"
+    # - "15"
+    # - "16"
+    # - "17"
+    # - "18"
+    # - "19"
+    # - "20"
+    "vfo.b.scode": "1"
+
+    # Tuning Step
+    # Sets how far VFO B moves for each tuning step and while scanning in Frequency mode.
+    # Choose the spacing used by the frequencies you intend to tune.
+    # Allowed values:
+    # - "2.5"
+    # - "5.0"
+    # - "6.25"
+    # - "10.0"
+    # - "12.5"
+    # - "20.0"
+    # - "25.0"
+    # - "50.0"
+    "vfo.b.step": "2.5"
+
+# DTMF Encode Settings
+"dtmfe":
+
+  # Signal Code 1
+  # Programs DTMF code 1. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/0.code": "101"
+
+  # Signal Code 1 Name
+  # Sets the call name for DTMF code 1, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/0.name": "\u6210\u54581"
+
+  # Signal Code 2
+  # Programs DTMF code 2. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/1.code": "102"
+
+  # Signal Code 2 Name
+  # Sets the call name for DTMF code 2, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/1.name": "\u6210\u54582"
+
+  # Signal Code 3
+  # Programs DTMF code 3. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/2.code": "103"
+
+  # Signal Code 3 Name
+  # Sets the call name for DTMF code 3, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/2.name": "\u6210\u54583"
+
+  # Signal Code 4
+  # Programs DTMF code 4. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/3.code": "104"
+
+  # Signal Code 4 Name
+  # Sets the call name for DTMF code 4, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/3.name": "\u6210\u54584"
+
+  # Signal Code 5
+  # Programs DTMF code 5. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/4.code": "105"
+
+  # Signal Code 5 Name
+  # Sets the call name for DTMF code 5, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/4.name": "\u6210\u54585"
+
+  # Signal Code 6
+  # Programs DTMF code 6. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/5.code": "106"
+
+  # Signal Code 6 Name
+  # Sets the call name for DTMF code 6, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/5.name": "\u6210\u54586"
+
+  # Signal Code 7
+  # Programs DTMF code 7. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/6.code": "107"
+
+  # Signal Code 7 Name
+  # Sets the call name for DTMF code 7, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/6.name": "\u6210\u54587"
+
+  # Signal Code 8
+  # Programs DTMF code 8. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/7.code": "108"
+
+  # Signal Code 8 Name
+  # Sets the call name for DTMF code 8, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/7.name": "\u6210\u54588"
+
+  # Signal Code 9
+  # Programs DTMF code 9. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/8.code": "109"
+
+  # Signal Code 9 Name
+  # Sets the call name for DTMF code 9, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/8.name": "\u6210\u54589"
+
+  # Signal Code 10
+  # Programs DTMF code 10. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/9.code": "110"
+
+  # Signal Code 10 Name
+  # Sets the call name for DTMF code 10, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/9.name": "\u6210\u545810"
+
+  # Signal Code 11
+  # Programs DTMF code 11. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/10.code": "111"
+
+  # Signal Code 11 Name
+  # Sets the call name for DTMF code 11, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/10.name": "\u6210\u545811"
+
+  # Signal Code 12
+  # Programs DTMF code 12. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/11.code": "112"
+
+  # Signal Code 12 Name
+  # Sets the call name for DTMF code 12, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/11.name": "\u6210\u545812"
+
+  # Signal Code 13
+  # Programs DTMF code 13. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/12.code": "113"
+
+  # Signal Code 13 Name
+  # Sets the call name for DTMF code 13, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/12.name": "\u6210\u545813"
+
+  # Signal Code 14
+  # Programs DTMF code 14. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/13.code": "114"
+
+  # Signal Code 14 Name
+  # Sets the call name for DTMF code 14, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/13.name": "\u6210\u545814"
+
+  # Signal Code 15
+  # Programs DTMF code 15. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/14.code": "115"
+
+  # Signal Code 15 Name
+  # Sets the call name for DTMF code 15, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/14.name": "\u6210\u545815"
+
+  # Signal Code 16
+  # Programs DTMF code 16. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/15.code": "116"
+
+  # Signal Code 16 Name
+  # Sets the call name for DTMF code 16, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/15.name": "\u6210\u545816"
+
+  # Signal Code 17
+  # Programs DTMF code 17. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/16.code": "117"
+
+  # Signal Code 17 Name
+  # Sets the call name for DTMF code 17, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/16.name": "\u6210\u545817"
+
+  # Signal Code 18
+  # Programs DTMF code 18. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/17.code": "118"
+
+  # Signal Code 18 Name
+  # Sets the call name for DTMF code 18, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/17.name": "\u6210\u545818"
+
+  # Signal Code 19
+  # Programs DTMF code 19. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/18.code": "119"
+
+  # Signal Code 19 Name
+  # Sets the call name for DTMF code 19, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/18.name": "\u6210\u545819"
+
+  # Signal Code 20
+  # Programs DTMF code 20. A channel or VFO can select this code as its PTT-ID and send it
+  # when PTT is pressed, released, or both. Use at most 3 digits.
+  # Text length: 0-5
+  "pttid/19.code": "120"
+
+  # Signal Code 20 Name
+  # Sets the call name for DTMF code 20, up to 10 characters long.
+  # Text length: 0-10
+  "pttid/19.name": "\u6210\u545820"
+
+  # ANI Code
+  # Programs the radio's numeric Automatic Number Identification code. ANI is a DTMF PTT-
+  # ID that can identify this radio to a dispatcher or other compatible equipment.
+  # Text length: 0-5
+  "ani.code": "100"
+
+  # DTMF Speed (on)
+  # Sets how long each DTMF tone is transmitted. Increase this if the receiving system
+  # does not reliably decode the digits.
+  # Allowed values:
+  # - "50 ms"
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  "ani.dtmfon": "100 ms"
+
+  # DTMF Speed (off)
+  # Sets the silent gap between transmitted DTMF tones. Increase this if the receiving
+  # system cannot separate adjacent digits.
+  # Allowed values:
+  # - "50 ms"
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  "ani.dtmfoff": "100 ms"
+
+  # When to send ANI ID
+  # Controls when the ANI code is sent: BOT when PTT is pressed, EOT when PTT is released,
+  # Both at both times, or Off.
+  # Allowed values:
+  # - "Off"
+  # - "BOT"
+  # - "EOT"
+  # - "Both"
+  "ani.aniid": "Both"
+
+  # Hang-up time
+  # Sets how long the DTMF decoder remains active after a valid code before returning to
+  # its normal state.
+  # Allowed values:
+  # - "3 s"
+  # - "4 s"
+  # - "5 s"
+  # - "6 s"
+  # - "7 s"
+  # - "8 s"
+  # - "9 s"
+  # - "10 s"
+  "settings.hangup": "4 s"
+
+  # Separate Code
+  # Selects the special DTMF digit interpreted as a separator by the decoder.
+  # Allowed values:
+  # - "A"
+  # - "B"
+  # - "C"
+  # - "D"
+  # - "*"
+  # - "#"
+  "ani.separatecode": "*"
+
+  # Group Call Code
+  # Selects the special DTMF digit interpreted as a group-call wildcard by the decoder.
+  # Off assigns no group-call digit.
+  # Allowed values:
+  # - "Off"
+  # - "A"
+  # - "B"
+  # - "C"
+  # - "D"
+  # - "*"
+  # - "#"
+  "ani.groupcallcode": "#"
+
+  # Up Code
+  # Programs the DTMF code sent at the beginning of a transmission (BOT).
+  # Text length: 0-16
+  "upcode.code": "12345"
+
+  # Down Code
+  # Programs the DTMF code sent at the end of a transmission (EOT).
+  # Text length: 0-16
+  "downcode.code": "54321"

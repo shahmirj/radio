@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+venvs=$(pipx environment --value PIPX_LOCAL_VENVS)
+export CHIRP_TESTENV=1
+exec "$venvs/chirp/bin/python" "$(dirname "$0")/radio.py" "$@"
