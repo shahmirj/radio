@@ -1,9 +1,14 @@
-# Repeater channels:
+# Repeater channels. A repeater receives on one frequency and retransmits on
+# another to extend coverage.
 #
-# - frequency_mhz is the radio's receive frequency.
-# - duplex and offset_mhz set its transmit frequency.
-# - Tone sends tx_tone_hz as CTCSS.
+# - frequency_mhz is the radio's receive frequency, in MHz (megahertz).
+# - duplex "+" or "-" adds or subtracts offset_mhz to set transmit frequency.
+# - Tone sends tx_tone_hz as a CTCSS (continuous tone-coded squelch system)
+#   access tone, in Hz (hertz). It does not provide privacy.
+# - R-<callsign> identifies a repeater; the remaining text describes its area.
+# - comment is for review only and is not stored on the radio.
 # - Verify current frequencies, tones, status and local licence permissions.
+# - See the UV-5R Mini README glossary for abbreviations.
 
 channels:
 

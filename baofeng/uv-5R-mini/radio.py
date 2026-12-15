@@ -40,6 +40,70 @@ DEFAULTS = {
 }
 CHANNEL_KEYS = set(DEFAULTS) | {"location", "name", "frequency_mhz", "comment", "extra"}
 
+BASIC_SETTINGS = {
+    "squelch": "squelch",
+    "timeout_timer": "tot",
+    "dual_watch": "dualstandby",
+    "power_on_display": "powerondistype",
+    "voice_language": "voice",
+    "voice_prompts": "voicesw",
+    "backlight": "backlight",
+    "auto_lock": "autolock",
+    "beep": "beep",
+    "roger_beep": "roger",
+    "channel_a_display": "chadistype",
+    "channel_b_display": "chbdistype",
+    "battery_save": "savemode",
+    "timeout_warning": "totalarm",
+    "pilot_tone": "tone",
+    "side_tone": "sidetone",
+    "tail_clear": "tailclear",
+    "scan_mode": "scanmode",
+    "alarm_mode": "alarmmode",
+    "alarm_sound": "alarmtone",
+    "keypad_lock": "keylock",
+    "menu_timeout": "menuquittime",
+    "send_id_delay": "pttdly",
+    "tone_scan_save": "ctsdcsscantype",
+    "side_key_1_short": "key1short",
+    "channel_a_mode": "chaworkmode",
+    "channel_b_mode": "chbworkmode",
+    "repeater_tail_clear": "rpttailclear",
+    "repeater_tail_delay": "rpttaildet",
+    "reset_menu": "rstmenu",
+    "voice_activation": "voxsw",
+    "voice_activation_sensitivity": "vox",
+    "voice_activation_delay": "voxdlytime",
+    "bluetooth": "bluetooth",
+    "disable_fm_radio": "fmenable",
+}
+VFO_SETTINGS = {
+    "frequency_mhz": "freq",
+    "shift": "sftd",
+    "offset_mhz": "offset",
+    "power": "lowpower",
+    "bandwidth": "wide",
+    "signal_code": "scode",
+    "tuning_step": "step",
+}
+DTMF_SETTINGS = {
+    "tone_on": "ani.dtmfon",
+    "tone_off": "ani.dtmfoff",
+    "decoder_hangup": "settings.hangup",
+    "separator": "ani.separatecode",
+    "group_call": "ani.groupcallcode",
+    "up_code": "upcode.code",
+    "down_code": "downcode.code",
+}
+ANI_SETTINGS = {"code": "ani.code", "send": "ani.aniid"}
+EXTRA_SETTINGS = {
+    "busy_channel_lockout": "bcl",
+    "ptt_id": "pttid",
+    "signal_code": "scode",
+    "receive_dtmf": "sqmode",
+    "frequency_hopping": "fhss",
+}
+
 
 class UniqueKeyLoader(yaml.SafeLoader):
     pass
@@ -136,13 +200,76 @@ def make_memory(data):
     return memory
 
 
+def friendly_settings(document):
+    check_keys(document, {"basic", "work_mode", "dtmf"}, "settings file")
+    result = {}
+
+    def translate(values, names, context, prefix=""):
+        check_keys(values, set(names), context)
+        return {prefix + names[key]: value for key, value in values.items()}
+
+    if "basic" in document:
+        result["basic"] = translate(document["basic"], BASIC_SETTINGS, "basic", "settings.")
+    if "work_mode" in document:
+        work = document["work_mode"]
+        check_keys(work, {"a", "b"}, "work_mode")
+        result["workmode"] = {}
+        for side, values in work.items():
+            result["workmode"]["vfo" + side.upper()] = translate(
+                values, VFO_SETTINGS, f"work_mode.{side}", f"vfo.{side}."
+            )
+    if "dtmf" in document:
+        dtmf = document["dtmf"]
+        check_keys(dtmf, set(DTMF_SETTINGS) | {"ani", "signal_codes"}, "dtmf")
+        result["dtmfe"] = translate(
+            {key: value for key, value in dtmf.items() if key in DTMF_SETTINGS},
+            DTMF_SETTINGS, "dtmf"
+        )
+        if "ani" in dtmf:
+            result["dtmfe"].update(translate(dtmf["ani"], ANI_SETTINGS, "dtmf.ani"))
+        if "signal_codes" in dtmf:
+            codes = dtmf["signal_codes"]
+            if not isinstance(codes, list):
+                raise ValueError("dtmf.signal_codes must be a list")
+            seen = set()
+            for entry in codes:
+                check_keys(entry, {"slot", "code", "name"}, "dtmf.signal_codes entry")
+                slot = entry.get("slot")
+                if type(slot) is not int or not 1 <= slot <= 20 or slot in seen:
+                    raise ValueError("Signal-code slots must be unique integers from 1 to 20")
+                seen.add(slot)
+                for field in ("code", "name"):
+                    if field in entry:
+                        result["dtmfe"][f"pttid/{slot - 1}.{field}"] = entry[field]
+    return result
+
+
+def merge_settings(target, incoming, path=()):
+    for key, value in incoming.items():
+        location = path + (key,)
+        if isinstance(value, dict):
+            existing = target.setdefault(key, {})
+            if not isinstance(existing, dict):
+                raise ValueError(f"Duplicate setting: {'/'.join(location)}")
+            merge_settings(existing, value, location)
+        elif key in target:
+            raise ValueError(f"Duplicate setting: {'/'.join(location)}")
+        else:
+            target[key] = value
+
+
 def load_config(path):
     path = Path(path).resolve()
     root = path.parent
     config = read_yaml(path)
-    check_keys(config, {"version", "settings", "channel_files", "defaults"}, "config")
-    if type(config.get("version")) is not int or config["version"] != 1:
-        raise ValueError("config: version must be 1")
+    check_keys(config, {"version", "settings", "settings_files", "channel_files", "defaults"}, "config")
+    version = config.get("version")
+    if type(version) is not int or version not in (1, 2):
+        raise ValueError("config: version must be 1 or 2")
+    if (version == 1 and "settings_files" in config) or (
+        version == 2 and "settings" in config
+    ):
+        raise ValueError("config: use settings for version 1 or settings_files for version 2")
     defaults = config.get("defaults", {})
     check_keys(defaults, set(DEFAULTS), "defaults")
     defaults = DEFAULTS | defaults
@@ -166,10 +293,21 @@ def load_config(path):
             extra = channel.get("extra", {})
             if not isinstance(extra, dict):
                 raise ValueError(f"Memory {memory.number}: extra must be a mapping")
+            if version == 2:
+                check_keys(extra, set(EXTRA_SETTINGS), f"Memory {memory.number}: extra")
+                extra = {EXTRA_SETTINGS[key]: value for key, value in extra.items()}
             memories.append((memory, extra))
     if not memories:
         raise ValueError("No channels were specified")
-    settings = read_yaml(linked_file(root, config.get("settings")))
+    if version == 1:
+        settings = read_yaml(linked_file(root, config.get("settings")))
+    else:
+        files = config.get("settings_files")
+        if not isinstance(files, list) or not files:
+            raise ValueError("config: settings_files must be a nonempty list")
+        settings = {}
+        for name in files:
+            merge_settings(settings, friendly_settings(read_yaml(linked_file(root, name))))
     return memories, settings
 
 
@@ -192,47 +330,123 @@ def flatten_settings(mapping, supported, path=()):
             yield current, value
 
 
-def export_settings(image, output):
-    radio = load_image(image)
-    lines = [
-        "# Settings exported from a UV-5R Mini image.",
-        "#",
-        "# - Edit values, not keys; allowed values come from the CHIRP driver.",
-        "# - Keep quoted strings quoted; booleans are true or false.",
-        "# - This file may contain radio IDs or signalling codes; review before sharing.",
-    ]
+def write_friendly_settings(radio, output, groups, values=None):
+    supported = dict(walk_settings(radio.get_settings()))
+    if values is None:
+        values = {path: setting.value.get_value() for path, setting in supported.items()}
+    expected = {
+        *(("basic", "settings." + name) for name in BASIC_SETTINGS.values()),
+        *(("workmode", "vfo" + side.upper(), f"vfo.{side}.{name}")
+          for side in ("a", "b") for name in VFO_SETTINGS.values()),
+        *(("dtmfe", name) for name in DTMF_SETTINGS.values()),
+        *(("dtmfe", name) for name in ANI_SETTINGS.values()),
+        *(("dtmfe", f"pttid/{slot}.{field}")
+          for slot in range(20) for field in ("code", "name")),
+    }
+    if set(supported) != expected or set(values) != expected:
+        raise ValueError("Settings do not match the supported UV-5R Mini schema")
+    if groups == {"dtmf"}:
+        lines = [
+            "# DTMF (dual-tone multi-frequency) signalling settings.",
+            "# DTMF sends codes using audible pairs of tones, like a telephone keypad.",
+            "#",
+            "# - Edit values, not keys; keep codes quoted to preserve leading zeros.",
+            "# - This file may contain radio IDs or signalling codes; review before sharing.",
+            "# - PTT: push-to-talk button; PTT-ID: an identifier sent with a transmission.",
+            "# - VFO: direct frequency-tuning mode.",
+            "# - ANI: automatic number identification, a radio's signalling code.",
+            "# - BOT/EOT: beginning/end of transmission.",
+        ]
+    else:
+        lines = [
+            "# Basic and direct-tuning settings for a UV-5R Mini.",
+            "#",
+            "# - Edit values, not keys; allowed values come from the CHIRP driver.",
+            "# - Keep quoted strings quoted; booleans are true or false.",
+            "# - Settings may contain radio IDs or signalling codes; review before sharing.",
+            "# - See the UV-5R Mini README glossary for abbreviations and examples.",
+            "#",
+            "# Common terms:",
+            "# - PTT: push-to-talk button; TX: transmit; RX: receive.",
+            "# - VFO: direct frequency tuning; MR: memory recall (saved channels).",
+            "# - DTMF: dual-tone multi-frequency, tones used for signalling.",
+            "# - ANI: automatic number identification; PTT-ID: a transmitted ID.",
+            "# - CTCSS: continuous tone-coded squelch system; DCS: digital-coded",
+            "#   squelch. These are signalling methods, not privacy or encryption.",
+            "# - VOX: voice-operated transmit; KB: keypad; FM: frequency modulation.",
+            "# - Hz/kHz/MHz: hertz/kilohertz/megahertz; ms: milliseconds.",
+        ]
+        if "dtmf" in groups:
+            lines[0] = "# Basic, direct-tuning and DTMF settings for a UV-5R Mini."
+            lines.append("# - BOT/EOT: beginning/end of transmission.")
 
-    def write_group(group, indent=0):
-        for item in group:
-            prefix = " " * indent
-            lines.append("")
-            if isinstance(item, RadioSetting):
-                value = item.value
-                label = item.get_shortname().replace("\n", " ")
-                lines.append(f"{prefix}# {label}")
-                description = item.__doc__
-                if description and description != item.get_name():
-                    for line in textwrap.wrap(description, width=max(40, 88 - indent)):
-                        lines.append(f"{prefix}# {line}")
-                if isinstance(value, RadioSettingValueList):
-                    lines.append(f"{prefix}# Allowed values:")
-                    for option in value.get_options():
-                        lines.append(f"{prefix}# - {json.dumps(option)}")
-                elif isinstance(value, RadioSettingValueBoolean):
-                    lines.append(f"{prefix}# Allowed values: true or false")
-                elif isinstance(value, RadioSettingValueString):
-                    lines.append(f"{prefix}# Text length: {value.minlength}-{value.maxlength}")
-                lines.append(
-                    f"{prefix}{json.dumps(item.get_name())}: {json.dumps(value.get_value())}"
-                )
-            else:
-                lines.append(f"{prefix}# {item.get_shortname()}")
-                lines.append(f"{prefix}{json.dumps(item.get_name())}:")
-                write_group(item, indent + 2)
+    def write_setting(key, path, indent):
+        prefix = " " * indent
+        item = supported[path]
+        value = item.value
+        lines.append("")
+        label = item.get_shortname().replace("\n", " ")
+        lines.append(f"{prefix}# {label}")
+        description = item.__doc__
+        if path[0] == "workmode" and path[-1].endswith(".scode"):
+            description = (
+                "Selects a DTMF signal-code slot from dtmf.signal_codes."
+            )
+        elif path[0] == "dtmfe" and path[-1].startswith("pttid/") and path[-1].endswith(".name"):
+            description = (
+                "Sets the signal-code name. The radio stores at most 10 GB2312-encoded "
+                "bytes; non-ASCII characters can use more than one byte."
+            )
+        if description and description != item.get_name():
+            for line in textwrap.wrap(description, width=max(40, 88 - indent)):
+                lines.append(f"{prefix}# {line}")
+        if isinstance(value, RadioSettingValueList):
+            lines.append(f"{prefix}# Allowed values:")
+            for option in value.get_options():
+                lines.append(f"{prefix}# - {json.dumps(option, ensure_ascii=False)}")
+        elif isinstance(value, RadioSettingValueBoolean):
+            lines.append(f"{prefix}# Allowed values: true or false")
+        elif isinstance(value, RadioSettingValueString):
+            lines.append(f"{prefix}# CHIRP field length: {value.minlength}-{value.maxlength} characters")
+            if path[0] == "dtmfe" and path[-1].startswith("pttid/") and path[-1].endswith(".code"):
+                lines.append(f"{prefix}# The driver recommends at most 3 digits on this radio.")
+        if path[0] == "workmode" and path[-1].endswith(".step"):
+            lines.append(f"{prefix}# Units: kHz (kilohertz).")
+        lines.append(f"{prefix}{key}: {json.dumps(values[path], ensure_ascii=False)}")
 
-    write_group(radio.get_settings())
+    if "basic" in groups:
+        lines.extend(["", "# Basic radio settings.", "basic:"])
+        for key, name in BASIC_SETTINGS.items():
+            write_setting(key, ("basic", "settings." + name), 2)
+    if "work_mode" in groups:
+        lines.extend(["", "# Direct frequency tuning for displays A and B.", "work_mode:"])
+        for side in ("a", "b"):
+            lines.extend(["", f"  {side}:"])
+            for key, name in VFO_SETTINGS.items():
+                write_setting(key, ("workmode", "vfo" + side.upper(), f"vfo.{side}.{name}"), 4)
+    if "dtmf" in groups:
+        lines.extend([
+            "", "# DTMF (dual-tone multi-frequency) signalling.", "dtmf:",
+            "", "  # Signal-code slots are numbered 1 to 20.",
+            "  # Select a slot in a channel or VFO; codes are not the radio's ANI.",
+            "  signal_codes:",
+        ])
+        for slot in range(1, 21):
+            lines.extend(["", f"    - slot: {slot}"])
+            for field in ("code", "name"):
+                write_setting(field, ("dtmfe", f"pttid/{slot - 1}.{field}"), 6)
+        lines.extend(["", "  # ANI (automatic number identification) for this radio.", "  ani:"])
+        for key, name in ANI_SETTINGS.items():
+            write_setting(key, ("dtmfe", name), 4)
+        for key, name in DTMF_SETTINGS.items():
+            write_setting(key, ("dtmfe", name), 2)
     with Path(output).open("x", encoding="utf-8") as file:
         file.write("\n".join(lines) + "\n")
+
+
+def export_settings(image, output):
+    radio = load_image(image)
+    write_friendly_settings(radio, output, {"basic", "work_mode", "dtmf"})
     print(f"Exported global settings to {output}")
 
 
@@ -246,7 +460,10 @@ def export_config(image, output):
         power = str(memory.power)
         if power not in ("Low", "High"):
             raise ValueError(f"Memory {number}: unsupported power level {power}")
-        extra = {item.get_name(): item.value.get_value() for item in memory.extra}
+        extra_values = {item.get_name(): item.value.get_value() for item in memory.extra}
+        if set(extra_values) != set(EXTRA_SETTINGS.values()):
+            raise ValueError(f"Memory {number}: unsupported extra settings")
+        extra = {key: extra_values[name] for key, name in EXTRA_SETTINGS.items()}
         channels.append({
             "location": number,
             "name": memory.name,
@@ -269,7 +486,8 @@ def export_config(image, output):
         raise ValueError("The image has no programmed channels")
     output = Path(output)
     output.mkdir()
-    export_settings(image, output / "settings.yaml")
+    write_friendly_settings(radio, output / "settings.yaml", {"basic", "work_mode"})
+    write_friendly_settings(radio, output / "dtmf.yaml", {"dtmf"})
     with (output / "channels.yaml").open("x", encoding="utf-8") as file:
         file.write("# Channel values exported from the radio image.\n")
         file.write("#\n# - Frequencies and offsets are quoted MHz strings.\n")
@@ -287,7 +505,7 @@ def export_config(image, output):
     with (output / "config.yaml").open("x", encoding="utf-8") as file:
         file.write("# Rebuild from the same source image to retain unexposed data.\n")
         file.write("# Paths are relative to this file.\n\n")
-        file.write("version: 1\n\nsettings: settings.yaml\n\n")
+        file.write("version: 2\n\nsettings_files:\n  - settings.yaml\n  - dtmf.yaml\n\n")
         file.write("channel_files:\n  - channels.yaml\n")
     print(f"Exported {len(channels)} channels to {output}")
 

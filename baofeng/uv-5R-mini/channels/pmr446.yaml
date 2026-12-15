@@ -1,8 +1,10 @@
-# PMR446 channels:
+# PMR446 (446 MHz personal mobile radio) channels:
 #
-# - The previous plan's transmit-enabled high power and scan-skip settings remain.
+# - These channels have transmit enabled and select High power (power_w: 4.0).
+#   Actual output power can vary.
+# - skip: true excludes them from channel scanning.
 # - This radio generally does not meet UK licence-exempt PMR446 equipment rules.
-# - Use duplex: "off" for receive-only.
+# - Set duplex: "off" on each channel to make it receive-only.
 
 channels:
 

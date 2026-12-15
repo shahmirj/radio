@@ -1,0 +1,407 @@
+# DTMF (dual-tone multi-frequency) signalling settings.
+# DTMF sends codes using audible pairs of tones, like a telephone keypad.
+#
+# - Edit values, not keys; keep codes quoted to preserve leading zeros.
+# - This file may contain radio IDs or signalling codes; review before sharing.
+# - PTT: push-to-talk button; PTT-ID: an identifier sent with a transmission.
+# - VFO: direct frequency-tuning mode.
+# - ANI: automatic number identification, a radio's signalling code.
+# - BOT/EOT: beginning/end of transmission.
+
+# DTMF (dual-tone multi-frequency) signalling.
+dtmf:
+
+  # Signal-code slots are numbered 1 to 20.
+  # Select a slot in a channel or VFO; codes are not the radio's ANI.
+  signal_codes:
+
+    - slot: 1
+
+      # Signal Code 1
+      # Programs DTMF code 1. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "101"
+
+      # Signal Code 1 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员1"
+
+    - slot: 2
+
+      # Signal Code 2
+      # Programs DTMF code 2. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "102"
+
+      # Signal Code 2 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员2"
+
+    - slot: 3
+
+      # Signal Code 3
+      # Programs DTMF code 3. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "103"
+
+      # Signal Code 3 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员3"
+
+    - slot: 4
+
+      # Signal Code 4
+      # Programs DTMF code 4. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "104"
+
+      # Signal Code 4 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员4"
+
+    - slot: 5
+
+      # Signal Code 5
+      # Programs DTMF code 5. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "105"
+
+      # Signal Code 5 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员5"
+
+    - slot: 6
+
+      # Signal Code 6
+      # Programs DTMF code 6. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "106"
+
+      # Signal Code 6 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员6"
+
+    - slot: 7
+
+      # Signal Code 7
+      # Programs DTMF code 7. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "107"
+
+      # Signal Code 7 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员7"
+
+    - slot: 8
+
+      # Signal Code 8
+      # Programs DTMF code 8. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "108"
+
+      # Signal Code 8 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员8"
+
+    - slot: 9
+
+      # Signal Code 9
+      # Programs DTMF code 9. A channel or VFO can select this code as its PTT-ID and send
+      # it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "109"
+
+      # Signal Code 9 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员9"
+
+    - slot: 10
+
+      # Signal Code 10
+      # Programs DTMF code 10. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "110"
+
+      # Signal Code 10 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员10"
+
+    - slot: 11
+
+      # Signal Code 11
+      # Programs DTMF code 11. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "111"
+
+      # Signal Code 11 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员11"
+
+    - slot: 12
+
+      # Signal Code 12
+      # Programs DTMF code 12. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "112"
+
+      # Signal Code 12 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员12"
+
+    - slot: 13
+
+      # Signal Code 13
+      # Programs DTMF code 13. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "113"
+
+      # Signal Code 13 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员13"
+
+    - slot: 14
+
+      # Signal Code 14
+      # Programs DTMF code 14. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "114"
+
+      # Signal Code 14 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员14"
+
+    - slot: 15
+
+      # Signal Code 15
+      # Programs DTMF code 15. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "115"
+
+      # Signal Code 15 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员15"
+
+    - slot: 16
+
+      # Signal Code 16
+      # Programs DTMF code 16. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "116"
+
+      # Signal Code 16 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员16"
+
+    - slot: 17
+
+      # Signal Code 17
+      # Programs DTMF code 17. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "117"
+
+      # Signal Code 17 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员17"
+
+    - slot: 18
+
+      # Signal Code 18
+      # Programs DTMF code 18. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "118"
+
+      # Signal Code 18 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员18"
+
+    - slot: 19
+
+      # Signal Code 19
+      # Programs DTMF code 19. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "119"
+
+      # Signal Code 19 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员19"
+
+    - slot: 20
+
+      # Signal Code 20
+      # Programs DTMF code 20. A channel or VFO can select this code as its PTT-ID and
+      # send it when PTT is pressed, released, or both. Use at most 3 digits.
+      # CHIRP field length: 0-5 characters
+      # The driver recommends at most 3 digits on this radio.
+      code: "120"
+
+      # Signal Code 20 Name
+      # Sets the signal-code name. The radio stores at most 10 GB2312-encoded bytes; non-
+      # ASCII characters can use more than one byte.
+      # CHIRP field length: 0-10 characters
+      name: "成员20"
+
+  # ANI (automatic number identification) for this radio.
+  ani:
+
+    # ANI Code
+    # Programs the radio's numeric Automatic Number Identification code. ANI is a DTMF
+    # PTT-ID that can identify this radio to a dispatcher or other compatible equipment.
+    # CHIRP field length: 0-5 characters
+    code: "100"
+
+    # When to send ANI ID
+    # Controls when the ANI code is sent: BOT when PTT is pressed, EOT when PTT is
+    # released, Both at both times, or Off.
+    # Allowed values:
+    # - "Off"
+    # - "BOT"
+    # - "EOT"
+    # - "Both"
+    send: "Both"
+
+  # DTMF Speed (on)
+  # Sets how long each DTMF tone is transmitted. Increase this if the receiving system
+  # does not reliably decode the digits.
+  # Allowed values:
+  # - "50 ms"
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  tone_on: "100 ms"
+
+  # DTMF Speed (off)
+  # Sets the silent gap between transmitted DTMF tones. Increase this if the receiving
+  # system cannot separate adjacent digits.
+  # Allowed values:
+  # - "50 ms"
+  # - "100 ms"
+  # - "200 ms"
+  # - "300 ms"
+  # - "400 ms"
+  # - "500 ms"
+  tone_off: "100 ms"
+
+  # Hang-up time
+  # Sets how long the DTMF decoder remains active after a valid code before returning to
+  # its normal state.
+  # Allowed values:
+  # - "3 s"
+  # - "4 s"
+  # - "5 s"
+  # - "6 s"
+  # - "7 s"
+  # - "8 s"
+  # - "9 s"
+  # - "10 s"
+  decoder_hangup: "4 s"
+
+  # Separate Code
+  # Selects the special DTMF digit interpreted as a separator by the decoder.
+  # Allowed values:
+  # - "A"
+  # - "B"
+  # - "C"
+  # - "D"
+  # - "*"
+  # - "#"
+  separator: "*"
+
+  # Group Call Code
+  # Selects the special DTMF digit interpreted as a group-call wildcard by the decoder.
+  # Off assigns no group-call digit.
+  # Allowed values:
+  # - "Off"
+  # - "A"
+  # - "B"
+  # - "C"
+  # - "D"
+  # - "*"
+  # - "#"
+  group_call: "#"
+
+  # Up Code
+  # Programs the DTMF code sent at the beginning of a transmission (BOT).
+  # CHIRP field length: 0-16 characters
+  up_code: "12345"
+
+  # Down Code
+  # Programs the DTMF code sent at the end of a transmission (EOT).
+  # CHIRP field length: 0-16 characters
+  down_code: "54321"

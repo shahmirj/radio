@@ -1,8 +1,12 @@
 # Common UK amateur simplex channels and nets.
 #
 # - location is the radio memory number.
-# - frequency_mhz is the receive frequency, in MHz.
+# - frequency_mhz is the receive frequency, in MHz (megahertz).
 # - Names are at most 12 characters.
+# - CALL identifies calling channels, SIMP means simplex (the same transmit
+#   and receive frequency), and NET identifies an organised radio gathering.
+# - 2M and 70CM refer to the amateur radio bands, not the radio's power.
+# - comment is for review only and is not stored on the radio.
 # - Schedules are local time and can change; confirm with the relevant club.
 
 channels:

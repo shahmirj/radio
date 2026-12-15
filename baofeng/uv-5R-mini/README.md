@@ -4,7 +4,8 @@ This directory contains a CHIRP plan for the Baofeng UV-5R Mini:
 
 - `config.yaml`: main configuration, channel defaults and linked file paths.
 - `channels/*.yaml`: channel groups, with comments explaining their purpose.
-- `settings.yaml`: an editable snapshot of all settings exposed by the driver.
+- `settings.yaml`: basic and direct-tuning settings.
+- `dtmf.yaml`: signalling settings and numbered signal codes.
 - `radio`: commands for this radio, using the installed CHIRP driver.
 - `backups/*.img`: original backups for each radio, intended to be committed.
 - `.backups/*.img`: local, Git-ignored test backups and prepared images.
@@ -13,9 +14,9 @@ This directory contains a CHIRP plan for the Baofeng UV-5R Mini:
 The Mini has 999 channel locations. The YAML is a **proposed complete channel
 list**, not a radio image. Preparing it with the commands below clears all
 other channel locations in the new image, but starts from your own backup to
-retain data not represented in YAML. It applies the settings in `settings.yaml`;
-the snapshot can therefore overwrite settings changed on the radio since it
-was exported. It does not modify the backup.
+retain data not represented in YAML. It applies the linked settings files;
+the snapshots can therefore overwrite settings changed on the radio since
+they were exported. It does not modify the backup.
 
 **Transmit responsibly:** amateur transmission requires the appropriate
 licence and permissions. In the UK, the UV-5R Mini generally does not meet the
@@ -83,15 +84,18 @@ off the radio during a transfer. Select the **UV-5R Mini** driver, not UV-5R.
    committing them to Git. Keep each radio's original backup in `backups/`;
    subsequent backups and prepared images go in the Git-ignored `.backups/`.
 
-3. Review and edit the YAML files in a text editor. `settings.yaml` is a
-   snapshot of the radio's global settings, exported from the latest readback
-   when this configuration was created. To export a fresh snapshot from a
-   different backup, use a **new filename**, review it and update `settings` in
-   `config.yaml`:
+3. Review and edit the YAML files in a text editor. `settings.yaml` and
+   `dtmf.yaml` are snapshots of the radio's global settings. To export all
+   settings from a different backup into one new file:
 
    ```sh
    "$RADIO" export-settings "$BACKUPS/before.img" "$DIR/fresh-settings.yaml"
    ```
+
+   Review that file before linking it. To use it **instead of** the existing
+   settings snapshot, replace the `settings_files` entries in `config.yaml`
+   with `fresh-settings.yaml`. Do not link both snapshots: duplicate settings
+   are rejected.
 
    Then prepare and review a new image:
 
@@ -145,7 +149,7 @@ off the radio during a transfer. Select the **UV-5R Mini** driver, not UV-5R.
 ### Check an image → YAML → image round trip
 
 The export command creates a new directory containing `config.yaml`,
-`channels.yaml` and `settings.yaml`:
+`channels.yaml`, `settings.yaml` and `dtmf.yaml`:
 
 ```sh
 "$RADIO" export-config "$BACKUPS/before.img" "$DIR/exported"
@@ -170,23 +174,88 @@ CHIRP_TESTENV=1 chirpc --list-radios
 CHIRP_TESTENV=1 chirpc --mmap=baofeng/uv-5R-mini/.backups/before.img --list-mem
 ```
 
+## Radio terms and abbreviations
+
+- **PTT (push-to-talk):** the button held while speaking. **TX** means
+  transmit; **RX** means receive.
+- **VFO (variable frequency oscillator):** direct frequency-tuning mode.
+  **MR (memory recall):** mode for selecting saved channel memories.
+- **DTMF (dual-tone multi-frequency):** pairs of audible tones used to send
+  digits, like telephone keypad tones. Radios can use these for signalling.
+- **ANI (automatic number identification):** an identifier that compatible
+  equipment may decode from a signalling transmission. It is not a displayed
+  name or a replacement for speaking your amateur callsign.
+- **PTT-ID:** an identifier sent using signalling around a transmission.
+  **BOT (beginning of transmission)** means when PTT is pressed;
+  **EOT (end of transmission)** means when it is released.
+- **CTCSS (continuous tone-coded squelch system):** a low-frequency tone used
+  for selective squelch or repeater access. **DCS (digital-coded squelch)**,
+  called **DTCS** by CHIRP, uses a digital code for a similar purpose.
+  **TSQL** means tone squelch. These do not make a conversation private.
+- **FM (frequency modulation)** and **AM (amplitude modulation):** ways to
+  transmit audio over radio. **NFM** is narrowband FM, using less bandwidth
+  than wide FM.
+- **VOX (voice-operated transmit):** starts transmitting when the microphone
+  detects speech, instead of requiring a PTT button press.
+- **BCL (busy-channel lockout):** a setting intended to prevent transmitting
+  while the channel is busy. **FHSS (frequency-hopping spread spectrum):** a
+  driver setting labelled for frequency hopping; check the radio's behaviour
+  and local rules before use.
+- **KB** means keypad; **ID** means identifier; **QT** refers to tone
+  squelch. **PMR446** means the 446 MHz personal mobile radio service.
+- **Hz (hertz), kHz (kilohertz), MHz (megahertz):** units of frequency.
+  **ms** means milliseconds and **W** means watts, a unit of power.
+
+A **simplex** channel uses the same frequency to transmit and receive. A
+**repeater** receives on one frequency and retransmits on another to extend
+coverage. A **net** is an organised on-air gathering.
+
 ## YAML format
 
-`config.yaml` links a settings file and one or more channel files. All paths
-are relative to `config.yaml` and must resolve inside its directory. Each
-channel file contains a `channels` list; locations must be unique across all
-files. `defaults` in the manifest applies to every channel and individual
-entries override it. Unknown keys and duplicate YAML keys are errors.
+`config.yaml` links one or more `settings_files` and `channel_files`. All
+paths are relative to `config.yaml` and must resolve inside its directory.
+Each channel file contains a `channels` list; locations must be unique across
+all files. `defaults` in the manifest applies to every channel and individual
+entries override it. Duplicate keys, settings and channel locations are errors.
 
-The `settings.yaml` file groups settings by CHIRP's `basic`, `workmode` and
-`dtmfe` groups. Each entry has a driver-provided description and the allowed
-values or string lengths as comments. Keep keys unchanged. Quote string values
-such as `"On"` and `"Off"`; use unquoted `true` or `false` for booleans. You
-can omit a setting to retain its value from the input image. Unknown settings
-and invalid values are rejected. Only changed settings are written to the
-prepared image. Settings not exposed by the driver cannot be exported or
-edited here. Settings snapshots may contain radio IDs or signalling codes;
-review them before sharing or committing them.
+The version 2 settings files use readable names:
+
+- `basic` contains settings such as `dual_watch` and `squelch`.
+- `work_mode.a` and `work_mode.b` contain the two direct-tuning displays.
+- `dtmf` contains signalling, including `ani` and `signal_codes`.
+
+The files document each field's meaning and allowed values. Quote strings
+such as `"On"`, `"Off"` and codes with leading zeros; use unquoted `true` or
+`false` for booleans. Omit a setting to retain its value from the input image.
+Unknown settings and invalid values are rejected. A settings snapshot may
+contain radio IDs or signalling codes; review it before sharing.
+
+For example, `dtmf.yaml` contains a list of explicitly numbered slots:
+
+```yaml
+dtmf:
+  signal_codes:
+    - slot: 1
+      code: "101"
+      name: "Example"
+  ani:
+    code: "100"
+    send: "Both"
+```
+
+`slot` is a unique integer from 1 to 20; `code` and `name` are strings.
+Slots can be listed in any order, and omitted slots or fields retain their
+values from the source image. `ani.code` is a separate radio identifier;
+`--ani-code` overrides it only for the prepared image. The driver documents a
+maximum of three digits for signal codes even though its string field accepts
+up to five. Signal-code names have a 10-byte GB2312 storage limit; non-ASCII
+characters can use multiple bytes. `send` selects `"Off"`, `"BOT"`, `"EOT"`
+or `"Both"`.
+
+The helper translates these names to CHIRP's driver identifiers. Existing
+version 1 manifests and their original driver-key settings remain readable;
+new exports use version 2. Settings not exposed by the driver cannot be
+exported or edited here.
 
 Channel fields below describe the current UV-5R Mini driver, not every radio
 CHIRP supports. `location`, `name` and `frequency_mhz` are required for each
@@ -220,11 +289,11 @@ settings use the driver's defaults when the channel is written.
 
 | Key | Values | Meaning |
 |---|---|---|
-| `bcl` | `true`, `false` | Busy-channel lockout. |
-| `pttid` | `"Off"`, `"BOT"`, `"EOT"`, `"Both"` | Send the selected PTT-ID at the beginning or end of transmission, both, or neither. |
-| `scode` | Quoted `"1"`–`"20"` | Select a programmed DTMF signal code. |
-| `sqmode` | `true`, `false` | Enable receive DTMF signalling. |
-| `fhss` | `true`, `false` | Enable the driver's FHSS setting; verify local rules before using it. |
+| `busy_channel_lockout` | `true`, `false` | Busy-channel lockout. |
+| `ptt_id` | `"Off"`, `"BOT"`, `"EOT"`, `"Both"` | Send the selected PTT-ID at the beginning or end of transmission, both, or neither. |
+| `signal_code` | Quoted `"1"`–`"20"` | Select a programmed DTMF signal code. |
+| `receive_dtmf` | `true`, `false` | Enable receive DTMF signalling. |
+| `frequency_hopping` | `true`, `false` | Enable the driver's FHSS setting; verify local rules before using it. |
 
 For `TSQL`, CHIRP uses `rx_tone_hz` for **both** transmit and receive.
 For `DTCS`, it uses `dtcs_code` for both. Use `Cross` to select different

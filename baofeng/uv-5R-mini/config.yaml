@@ -1,11 +1,17 @@
-# The manifest joins the channel files and global-settings snapshot.
+# This file links the settings and channel files used to prepare an image.
 #
 # - Paths are relative to this file and must stay within this directory.
 # - Defaults apply to each channel unless that channel overrides them.
+# - Preparing clears channel locations absent from the linked channel files.
+# - Linked settings can replace changes made on the radio since the snapshot.
+# - Use --ani-code when preparing an image for a radio with a different ANI.
+# - See the UV-5R Mini README glossary for abbreviations and examples.
 
-version: 1
+version: 2
 
-settings: settings.yaml
+settings_files:
+  - settings.yaml
+  - dtmf.yaml
 
 channel_files:
   - channels/common.yaml
@@ -14,12 +20,15 @@ channel_files:
 
 # Default channel values:
 #
-# - Frequencies and offsets are quoted decimal MHz strings.
-# - duplex: "" = simplex; "+" or "-" = offset; "split" = absolute TX
+# - Frequencies and offsets are quoted decimal MHz (megahertz) strings.
+# - duplex: "" = simplex; "+" or "-" = offset; "split" = absolute transmit
 #   frequency in offset_mhz; "off" = receive-only.
 # - tone_mode: "" = none; Tone = transmit CTCSS; TSQL = CTCSS squelch;
 #   DTCS = DCS; Cross = transmit/receive schemes in cross_mode.
-# - DCS codes are quoted three-digit strings; polarity is TX then RX (N or R).
+# - CTCSS (continuous tone-coded squelch system) and DCS (digital-coded
+#   squelch) are signalling methods, not privacy or encryption.
+# - DCS codes are quoted three-digit strings; polarity is transmit then
+#   receive (N = normal, R = reverse).
 # - skip: true excludes the channel from scanning; power_w selects Low or High.
 
 defaults:
