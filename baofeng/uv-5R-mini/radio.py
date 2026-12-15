@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import sys
 import textwrap
+import time
 
 os.environ.setdefault("CHIRP_TESTENV", "1")
 
@@ -744,6 +745,14 @@ def main():
     sub = commands.add_parser("upload", help="upload an existing .img file")
     sub.add_argument("port")
     sub.add_argument("image")
+    sub = commands.add_parser(
+        "logo", help="experimental startup-image prototype (dry run by default)"
+    )
+    sub.add_argument("bitmap", help="128x128 or 128x138 uncompressed 24-bit BMP")
+    sub.add_argument("--port", help="serial port, required for writing")
+    sub.add_argument("--backup", help="new .img backup path, required for writing")
+    sub.add_argument("--write", action="store_true", help="enable experimental flash write")
+    sub.add_argument("--confirm-experimental", help='must be "ERASE" for writing')
     sub = commands.add_parser("list", help="list channels in an image")
     sub.add_argument("image")
     sub = commands.add_parser("verify", help="compare channels and global settings in two images")
@@ -762,6 +771,29 @@ def main():
             export_config(args.image, args.output)
         elif args.command == "upload":
             upload(args.port, args.image)
+        elif args.command == "logo":
+            import logo
+
+            payload = logo.prepare_bitmap(args.bitmap)
+            print(
+                f"Experimental: convert BMP to 128x128 RGB565 (centre-crop if needed); "
+                f"{len(payload)} bytes in {len(payload) // logo.CHUNK_SIZE} blocks."
+            )
+            if args.write:
+                if not args.port or not args.backup or args.confirm_experimental != "ERASE":
+                    raise ValueError('Writing requires --port, --backup and --confirm-experimental ERASE')
+                if Path(args.backup).exists() or Path(args.backup).suffix.lower() != ".img":
+                    raise ValueError("Backup must be a new .img file")
+                print("WARNING: experimental protocol; image flash is not backed up by CHIRP.")
+                download(args.port, args.backup)
+                print("Waiting for the radio to leave programming mode...")
+                time.sleep(20)
+                logo.flash(args.port, payload)
+                print("Experimental sequence sent; logo and flash integrity are not verified.")
+            elif args.confirm_experimental is not None or args.backup is not None:
+                raise ValueError("--backup and --confirm-experimental require --write")
+            else:
+                print("Dry run only; no serial port opened and no data written.")
         elif args.command == "list":
             list_memories(args.image)
         elif args.command == "verify":

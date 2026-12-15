@@ -7,6 +7,7 @@ This directory contains a CHIRP plan for the Baofeng UV-5R Mini:
 - `settings.yaml`: basic and direct-tuning settings.
 - `dtmf.yaml`: signalling settings and numbered signal codes.
 - `radio`: commands for this radio, using the installed CHIRP driver.
+- `logo.py`: experimental startup-image protocol used by `radio logo`.
 - `backups/*.img`: original backups for each radio, intended to be committed.
 - `.backups/*.img`: local, Git-ignored test backups and prepared images.
 - `channels.csv`: legacy reference only; editing it does **not** affect YAML preparation.
@@ -165,6 +166,122 @@ does not represent every radio byte. Preparing preserves the original raw
 bytes for semantically unchanged channels; changing a channel re-encodes it
 and may alter unexposed bytes. A successful unchanged round trip does not
 guarantee that arbitrary edits will preserve those bytes.
+
+### Experimental startup images
+
+**Unverified:** this uses an inferred protocol from the
+[UV-5R Mini Boot Image Tool](https://github.com/Catbuttes/UV5R-Mini-Boot-image-Tool/blob/e39fc7bb1c0a2453b026312972899c211d355a79/app/core.py),
+whose author recommends testing only on expendable hardware. It erases a flash
+region; the address, acknowledgements and recovery procedure are not verified
+here. A CHIRP backup does **not** contain the complete firmware or necessarily
+the original startup picture. A failed write could leave the radio unusable.
+Baofeng CPS is the documented alternative. The two radios displayed their
+custom pictures after using this prototype, but that does not verify its flash
+layout or recovery procedure.
+
+Run the following from the workspace root, with `RADIO`, `PORT` and `BACKUPS`
+set as in the download section. Use new backup and export names every time.
+
+1. Prepare a square image. `img/Radio1.png` and `img/Radio2.png` are the
+   source images; `img/Radio1_128x128.bmp` and `img/Radio2_128x128.bmp` are
+   ready to upload. To make
+   another BMP from a square PNG, use Python with Pillow installed in a
+   separate environment (`python3 -m venv /tmp/radio-image-venv` and
+   `/tmp/radio-image-venv/bin/pip install Pillow`):
+
+   ```sh
+   /tmp/radio-image-venv/bin/python - <<'PY'
+   from PIL import Image
+
+   with Image.open("img/Radio1.png") as source:
+       if source.width != source.height:
+           raise ValueError("Crop the source image to a square first")
+       rgba = source.convert("RGBA")
+       background = Image.new("RGBA", rgba.size, "white")
+       background.alpha_composite(rgba)
+       bitmap = background.convert("RGB").resize((128, 128), Image.Resampling.LANCZOS)
+       with open("img/new-logo_128x128.bmp", "xb") as output:
+           bitmap.save(output, format="BMP")
+   PY
+   ```
+
+   The command refuses to overwrite an existing BMP. Transparent pixels are
+   composited on white. The prototype accepts uncompressed 24-bit BMPs sized
+   128 × 128 or 128 × 138. It converts 128 × 128 pixels to RGB565; for a
+   128 × 138 BMP, it first crops five rows from the top and bottom.
+
+2. Connect and power on the intended radio. Download a fresh backup and
+   inspect its ANI and startup display in the exported settings:
+
+   ```sh
+   "$RADIO" download "$PORT" "$BACKUPS/before-logo-check.img"
+   "$RADIO" export-settings "$BACKUPS/before-logo-check.img" "$BACKUPS/before-logo-settings.yaml"
+   ```
+
+   Check `dtmf.ani.code`: radio 1 uses `100`, radio 2 uses `101`. Do not
+   proceed if it is not the expected radio. Check `basic.power_on_display`
+   as well. If the radio does not respond, power-cycle it and allow it time
+   to restart before retrying with a new filename.
+
+3. Check the bitmap without opening the serial port, then power-cycle the
+   radio before the experimental upload. Select the BMP for the connected
+   radio and wait for it to restart:
+
+   ```sh
+   "$RADIO" logo img/Radio1_128x128.bmp
+   "$RADIO" logo img/Radio1_128x128.bmp --port "$PORT" --backup "$BACKUPS/before-logo-flash.img" \
+     --write --confirm-experimental ERASE
+   ```
+
+   The command downloads another fresh CHIRP backup and waits 20 seconds
+   before the experimental handshake. It requires `--write`,
+   `--confirm-experimental ERASE`, a port and a new backup path. Responses
+   are checked for framing and checksum, but their status meaning is unknown.
+   The startup image cannot be read back: a completed transfer does not prove
+   success. Do not disconnect or switch off the radio during a transfer.
+
+4. The logo command does not change `power_on_display`; it must be `"LOGO"`
+   for the picture to appear. If the backup already has that setting, skip to
+   the next step. Otherwise, make a proposed image from the fresh backup
+   **without using the shared YAML snapshots**:
+
+   ```sh
+   "$RADIO" verify --raw "$BACKUPS/before-logo-check.img" "$BACKUPS/before-logo-flash.img"
+   "$RADIO" export-config "$BACKUPS/before-logo-flash.img" "$BACKUPS/logo-config"
+   ```
+
+   Edit only `basic.power_on_display` in `$BACKUPS/logo-config/settings.yaml`
+   to `"LOGO"`, then prepare and review:
+
+   ```sh
+   "$RADIO" prepare "$BACKUPS/before-logo-flash.img" "$BACKUPS/logo-config/config.yaml" "$BACKUPS/show-logo.img"
+   "$RADIO" verify "$BACKUPS/before-logo-flash.img" "$BACKUPS/show-logo.img"
+   ```
+
+   The last command exits with an expected mismatch: only
+   `basic/settings.powerondistype` should be listed. Stop if anything else
+   differs. Then upload the proposed image:
+
+   ```sh
+   "$RADIO" upload "$PORT" "$BACKUPS/show-logo.img"
+   ```
+
+   This preserves the exported ANI instead of applying the shared DTMF
+   snapshot. A later preparation from the shared YAML can restore its
+   `BATT voltage` setting.
+
+5. Power-cycle the radio and visually check the picture. After it restarts,
+   download and verify its channels, settings and radio memory against the
+   appropriate image (`show-logo.img` if the display setting was changed,
+   otherwise `before-logo-flash.img`):
+
+   ```sh
+   "$RADIO" download "$PORT" "$BACKUPS/after-logo.img"
+   "$RADIO" verify --raw "$BACKUPS/show-logo.img" "$BACKUPS/after-logo.img"
+   ```
+
+   Readback does not verify the picture itself. If the radio does not
+   respond, wait longer or power-cycle it before retrying the download.
 
 For general CHIRP CLI help or inspection of an existing image:
 

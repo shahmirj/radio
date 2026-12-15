@@ -1,1 +1,3 @@
 /baofeng/uv-5R-mini/.backups/
+.DS_Store
+__pycache__/
