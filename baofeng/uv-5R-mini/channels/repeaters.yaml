@@ -2,12 +2,15 @@
 # another to extend coverage.
 #
 # - frequency_mhz is the radio's receive frequency, in MHz (megahertz).
-# - duplex "+" or "-" adds or subtracts offset_mhz to set transmit frequency.
+# - These channels are receive-only; transmitting requires authorisation.
+# - For authorised use, the comment on each offset records its original
+#   direction and value. Set duplex and offset_mhz to those values together.
 # - Tone sends tx_tone_hz as a CTCSS (continuous tone-coded squelch system)
 #   access tone, in Hz (hertz). It does not provide privacy.
 # - R-<callsign> identifies a repeater; the remaining text describes its area.
 # - comment is for review only and is not stored on the radio.
 # - Verify current frequencies, tones, status and local licence permissions.
+# - Locations start at 100, ordered by approximate distance from Cambridge.
 # - See the UV-5R Mini README glossary for abbreviations.
 
 channels:
@@ -15,8 +18,8 @@ channels:
   - location: 100
     name: R-GB3PY CAMB
     frequency_mhz: "430.900000"
-    duplex: "+"
-    offset_mhz: "7.600000"
+    duplex: "off"
+    offset_mhz: "0.000000"  # Authorised transmit offset: +7.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
     comment: Madingley near Cambridge
@@ -24,45 +27,45 @@ channels:
   - location: 101
     name: R-GB3PI BARK
     frequency_mhz: "145.750000"
-    duplex: "-"
-    offset_mhz: "0.600000"
+    duplex: "off"
+    offset_mhz: "0.000000"  # Authorised transmit offset: -0.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
     comment: Barkway near Royston
 
-  - location: 200
+  - location: 102
     name: R-GB3BF BED
     frequency_mhz: "145.787500"
-    duplex: "-"
-    offset_mhz: "0.600000"
+    duplex: "off"
+    offset_mhz: "0.000000"  # Authorised transmit offset: -0.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
     comment: Bedford
 
-  - location: 201
+  - location: 103
     name: R-GB3BL BED
     frequency_mhz: "430.875000"
-    duplex: "+"
-    offset_mhz: "7.600000"
+    duplex: "off"
+    offset_mhz: "0.000000"  # Authorised transmit offset: +7.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
     comment: Bedford
 
-  - location: 250
+  - location: 104
     name: R-GB3MK MK
     frequency_mhz: "433.000000"
-    duplex: "+"
-    offset_mhz: "1.600000"
+    duplex: "off"
+    offset_mhz: "0.000000"  # Authorised transmit offset: +1.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
     mode: FM
     comment: Milton Keynes
 
-  - location: 400
+  - location: 105
     name: R-GB3PO IPS
     frequency_mhz: "145.650000"
-    duplex: "-"
-    offset_mhz: "0.600000"
+    duplex: "off"
+    offset_mhz: "0.000000"  # Authorised transmit offset: -0.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 110.9
     comment: Ipswich FDARS Wednesday net at 19:30

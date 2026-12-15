@@ -1,0 +1,13 @@
+# Other listening channels, starting at location 800.
+#
+# - These channels are receive-only and excluded from normal scans.
+# - APRS (automatic packet reporting system) carries digital packets.
+
+channels:
+
+  - location: 800
+    name: APRS UK
+    frequency_mhz: "144.800000"
+    duplex: "off"
+    skip: true
+    comment: UK terrestrial APRS

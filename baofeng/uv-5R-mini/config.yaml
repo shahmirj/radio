@@ -16,6 +16,8 @@ settings_files:
 channel_files:
   - channels/common.yaml
   - channels/repeaters.yaml
+  - channels/iss.yaml
+  - channels/misc.yaml
   - channels/pmr446.yaml
 
 # Default channel values:

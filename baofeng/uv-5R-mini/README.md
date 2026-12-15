@@ -267,8 +267,8 @@ set as in the download section. Use new backup and export names every time.
    ```
 
    This preserves the exported ANI instead of applying the shared DTMF
-   snapshot. A later preparation from the shared YAML can restore its
-   `BATT voltage` setting.
+   snapshot. A later preparation from shared YAML applies whatever startup
+   display setting that YAML contains.
 
 5. Power-cycle the radio and visually check the picture. After it restarts,
    download and verify its channels, settings and radio memory against the

@@ -66,7 +66,7 @@ basic:
   # Allowed values:
   # - "LOGO"
   # - "BATT voltage"
-  power_on_display: "BATT voltage"
+  power_on_display: "LOGO"
 
   # Voice Prompt
   # Selects the language of the menus and the spoken voice prompts.
