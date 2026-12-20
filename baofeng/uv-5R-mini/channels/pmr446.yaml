@@ -13,93 +13,109 @@ channels:
     frequency_mhz: "446.006250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 1 at 446.00625 MHz.
 
   - location: 902
     name: PMR446-CH02
     frequency_mhz: "446.018750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 2 at 446.01875 MHz.
 
   - location: 903
     name: PMR446-CH03
     frequency_mhz: "446.031250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 3 at 446.03125 MHz.
 
   - location: 904
     name: PMR446-CH04
     frequency_mhz: "446.043750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 4 at 446.04375 MHz.
 
   - location: 905
     name: PMR446-CH05
     frequency_mhz: "446.056250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 5 at 446.05625 MHz.
 
   - location: 906
     name: PMR446-CH06
     frequency_mhz: "446.068750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 6 at 446.06875 MHz.
 
   - location: 907
     name: PMR446-CH07
     frequency_mhz: "446.081250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 7 at 446.08125 MHz.
 
   - location: 908
     name: PMR446-CH08
     frequency_mhz: "446.093750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 8 at 446.09375 MHz.
 
   - location: 909
     name: PMR446-CH09
     frequency_mhz: "446.106250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 9 at 446.10625 MHz.
 
   - location: 910
     name: PMR446-CH10
     frequency_mhz: "446.118750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 10 at 446.11875 MHz.
 
   - location: 911
     name: PMR446-CH11
     frequency_mhz: "446.131250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 11 at 446.13125 MHz.
 
   - location: 912
     name: PMR446-CH12
     frequency_mhz: "446.143750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 12 at 446.14375 MHz.
 
   - location: 913
     name: PMR446-CH13
     frequency_mhz: "446.156250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 13 at 446.15625 MHz.
 
   - location: 914
     name: PMR446-CH14
     frequency_mhz: "446.168750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 14 at 446.16875 MHz.
 
   - location: 915
     name: PMR446-CH15
     frequency_mhz: "446.181250"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 15 at 446.18125 MHz.
 
   - location: 916
     name: PMR446-CH16
     frequency_mhz: "446.193750"
     power_w: 4.0
     skip: true
+    comment: PMR446 analogue voice channel 16 at 446.19375 MHz.

@@ -16,34 +16,51 @@ channels:
     name: CALL 2M
     frequency_mhz: "145.500000"
     duplex: "off"
-    comment: UK 2m calling channel
+    comment: >-
+      UK 2-metre FM calling channel. Listen here for amateur stations calling
+      or seeking a contact; stations normally move to another frequency to
+      continue their conversation. Receive-only in this plan.
 
   - location: 2
     name: CALL 70CM
     frequency_mhz: "433.500000"
     duplex: "off"
-    comment: UK 70cm calling channel
+    comment: >-
+      UK 70-centimetre FM calling channel. Listen for amateur stations calling
+      or seeking a contact; stations normally move elsewhere to continue
+      their conversation. Receive-only in this plan.
 
   - location: 3
     name: SIMP 145.525
     frequency_mhz: "145.525000"
     duplex: "off"
-    comment: 2m simplex
+    comment: >-
+      UK 2-metre simplex frequency, used for direct radio-to-radio amateur
+      communication without a repeater. Receive-only in this plan.
 
   - location: 4
     name: NET-CDARC-2M
     frequency_mhz: "145.550000"
     duplex: "off"
-    comment: Cambridge club net
+    comment: >-
+      Cambridge and District Amateur Radio Club 2-metre simplex net
+      frequency. Listen for the club's organised on-air gathering; confirm
+      its current schedule with the club. Receive-only in this plan.
 
   - location: 5
     name: NET-BRA-2M
     frequency_mhz: "145.375000"
     duplex: "off"
-    comment: Braintree net listed 17 Dec 2026 at 20:00
+    comment: >-
+      Braintree amateur radio net on a 2-metre simplex frequency. A session
+      was listed for 17 December 2026 at 20:00 local time; confirm current
+      schedules with the organisers. Receive-only in this plan.
 
   - location: 6
     name: NET-FDARS-2M
     frequency_mhz: "145.400000"
     duplex: "off"
-    comment: Felixstowe Sunday net at 10:00
+    comment: >-
+      Felixstowe and District Amateur Radio Society 2-metre simplex net,
+      listed for Sundays at 10:00 local time. Confirm the current schedule
+      with the society. Receive-only in this plan.

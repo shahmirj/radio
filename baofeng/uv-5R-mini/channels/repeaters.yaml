@@ -22,7 +22,10 @@ channels:
     offset_mhz: "0.000000"  # Authorised transmit offset: +7.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
-    comment: Madingley near Cambridge
+    comment: >-
+      GB3PY 70-centimetre FM repeater at Madingley, near Cambridge. Listen on
+      its 430.900 MHz output. For authorised operation its input is
+      438.500 MHz with a 77.0 Hz CTCSS tone. Receive-only in this plan.
 
   - location: 101
     name: R-GB3PI BARK
@@ -31,7 +34,10 @@ channels:
     offset_mhz: "0.000000"  # Authorised transmit offset: -0.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
-    comment: Barkway near Royston
+    comment: >-
+      GB3PI 2-metre FM repeater at Barkway, near Royston. Listen on its
+      145.750 MHz output. For authorised operation its input is 145.150 MHz
+      with a 77.0 Hz CTCSS tone. Receive-only in this plan.
 
   - location: 102
     name: R-GB3BF BED
@@ -40,7 +46,10 @@ channels:
     offset_mhz: "0.000000"  # Authorised transmit offset: -0.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
-    comment: Bedford
+    comment: >-
+      GB3BF 2-metre FM repeater serving Bedford. Listen on its 145.7875 MHz
+      output. For authorised operation its input is 145.1875 MHz with a
+      77.0 Hz CTCSS tone. Receive-only in this plan.
 
   - location: 103
     name: R-GB3BL BED
@@ -49,7 +58,10 @@ channels:
     offset_mhz: "0.000000"  # Authorised transmit offset: +7.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 77.0
-    comment: Bedford
+    comment: >-
+      GB3BL 70-centimetre FM repeater serving Bedford. Listen on its
+      430.875 MHz output. For authorised operation its input is 438.475 MHz
+      with a 77.0 Hz CTCSS tone. Receive-only in this plan.
 
   - location: 104
     name: R-GB3MK MK
@@ -59,7 +71,10 @@ channels:
     tone_mode: Tone
     tx_tone_hz: 77.0
     mode: FM
-    comment: Milton Keynes
+    comment: >-
+      GB3MK 70-centimetre FM repeater serving Milton Keynes. Listen on its
+      433.000 MHz output. For authorised operation its input is 434.600 MHz
+      with a 77.0 Hz CTCSS tone. Receive-only in this plan.
 
   - location: 105
     name: R-GB3PO IPS
@@ -68,4 +83,9 @@ channels:
     offset_mhz: "0.000000"  # Authorised transmit offset: -0.600000 MHz
     tone_mode: Tone
     tx_tone_hz: 110.9
-    comment: Ipswich FDARS Wednesday net at 19:30
+    comment: >-
+      GB3PO 2-metre FM repeater serving Ipswich; the Felixstowe and District
+      Amateur Radio Society Wednesday net was listed at 19:30 local time.
+      Listen on 145.650 MHz. For authorised operation its input is
+      145.050 MHz with a 110.9 Hz CTCSS tone. Confirm the current schedule
+      and repeater details. Receive-only in this plan.

@@ -10,4 +10,8 @@ channels:
     frequency_mhz: "144.800000"
     duplex: "off"
     skip: true
-    comment: UK terrestrial APRS
+    comment: >-
+      UK terrestrial APRS channel on 144.800 MHz. Amateur stations send
+      digital packets such as position reports and messages; they sound like
+      short bursts and require a packet decoder to interpret. Receive-only
+      and skipped in scans.

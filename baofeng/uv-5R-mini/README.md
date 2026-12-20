@@ -8,6 +8,7 @@ This directory contains a CHIRP plan for the Baofeng UV-5R Mini:
 - `dtmf.yaml`: signalling settings and numbered signal codes.
 - `radio`: commands for this radio, using the installed CHIRP driver.
 - `logo.py`: experimental startup-image protocol used by `radio logo`.
+- `printer.py`: printable channel-plan documents.
 - `backups/*.img`: original backups for each radio, intended to be committed.
 - `.backups/*.img`: local, Git-ignored test backups and prepared images.
 - `channels.csv`: legacy reference only; editing it does **not** affect YAML preparation.
@@ -51,6 +52,33 @@ workspace's `radio` helper uses CHIRP's UV-5R Mini driver at its required
 `--upload-mmap`. It finds the pipx environment with
 `pipx environment --value PIPX_LOCAL_VENVS`; it sets `CHIRP_TESTENV=1` so
 CHIRP does not redirect command output when run without an interactive TTY.
+
+## Print the channel plan
+
+Generate an HTML page from the linked YAML files without connecting a radio:
+
+```sh
+CHIRP_PYTHON="$(pipx environment --value PIPX_LOCAL_VENVS)/chirp/bin/python"
+"$CHIRP_PYTHON" baofeng/uv-5R-mini/printer.py --output html --file channel-plan-new.html
+```
+
+Open `channel-plan-new.html` in a browser. Each source file has its own table,
+headed by its lowest channel number and group name. The tables show every channel
+field and description; scroll the page horizontally to see all columns. A left arrow
+indicates receive-only; a two-way arrow indicates simplex. Grey text marks
+inherited defaults or unspecified values. Unspecified extra settings can depend on the
+source image or driver, so they are shown as dashes rather than assumed.
+Hover over a cell or icon for details. Google Material Symbols are embedded in
+the HTML, so the page works offline; their Apache 2.0 licence is in an HTML
+comment. A legend and multi-column guide appear below the tables. In print
+preview, page breaks follow the ISS and PMR446 groups.
+
+Tone and code fields can be inactive depending on the selected tone mode. The
+table shows the YAML plan, not necessarily what is currently on a radio.
+
+The output file must be new. Without `--file`, HTML is written to standard
+output; pass another `config.yaml` as a positional argument to print a
+different plan.
 
 ## Download, edit, upload and verify
 

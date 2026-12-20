@@ -13,53 +13,82 @@ channels:
     frequency_mhz: "145.800000"
     duplex: "off"
     skip: true
-    comment: Crew voice downlink when active
+    comment: >-
+      ISS amateur radio crew voice downlink on 145.800 MHz. Listen during
+      overhead passes for scheduled contacts or other crew activity; the
+      station is not continuously active. Receive-only and skipped in scans.
 
   - location: 201
     name: ISS RPT +10
     frequency_mhz: "437.810000"
     duplex: "off"
     skip: true
-    comment: ISS repeater downlink plus 10 kHz for Doppler
+    comment: >-
+      ISS 437.800 MHz voice repeater downlink tuned 10 kHz high to compensate
+      for Doppler shift near the beginning of some approaching passes. Shift
+      varies with the pass; choose the clearest channel. Receive-only and
+      skipped in scans.
 
   - location: 202
     name: ISS RPT +5
     frequency_mhz: "437.805000"
     duplex: "off"
     skip: true
-    comment: ISS repeater downlink plus 5 kHz for Doppler
+    comment: >-
+      ISS 437.800 MHz voice repeater downlink tuned 5 kHz high to compensate
+      for Doppler shift while the station approaches. Shift varies with the
+      pass; choose the clearest channel. Receive-only and skipped in scans.
 
   - location: 203
     name: ISS REPEAT
     frequency_mhz: "437.800000"
     duplex: "off"
     skip: true
-    comment: ISS amateur radio voice repeater downlink
+    comment: >-
+      Nominal 437.800 MHz downlink of the ISS amateur radio voice repeater.
+      Listen for contacts during an overhead pass when the repeater is
+      active; nearby Doppler channels can improve reception. Receive-only
+      and skipped in scans.
 
   - location: 204
     name: ISS RPT -5
     frequency_mhz: "437.795000"
     duplex: "off"
     skip: true
-    comment: ISS repeater downlink minus 5 kHz for Doppler
+    comment: >-
+      ISS 437.800 MHz voice repeater downlink tuned 5 kHz low to compensate
+      for Doppler shift as the station moves away. Shift varies with the
+      pass; choose the clearest channel. Receive-only and skipped in scans.
 
   - location: 205
     name: ISS RPT -10
     frequency_mhz: "437.790000"
     duplex: "off"
     skip: true
-    comment: ISS repeater downlink minus 10 kHz for Doppler
+    comment: >-
+      ISS 437.800 MHz voice repeater downlink tuned 10 kHz low to compensate
+      for Doppler shift near the end of some receding passes. Shift varies
+      with the pass; choose the clearest channel. Receive-only and skipped
+      in scans.
 
   - location: 206
     name: ISS APRS
     frequency_mhz: "437.825000"
     duplex: "off"
     skip: true
-    comment: ISS APRS packet radio
+    comment: >-
+      ISS amateur packet and APRS frequency, used for digital bursts rather
+      than ordinary voice when the service is active. A packet decoder is
+      needed to interpret them. Confirm current frequency and activity;
+      receive-only and skipped in scans.
 
   - location: 207
     name: ISS SSTV
     frequency_mhz: "437.550000"
     duplex: "off"
     skip: true
-    comment: ISS slow-scan television during scheduled events
+    comment: >-
+      ISS slow-scan television event frequency, used to send still images as
+      audio during some scheduled events. An SSTV decoder is needed to view
+      them. Check the event announcement for frequency and mode;
+      receive-only and skipped in scans.
